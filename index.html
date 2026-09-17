@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e6dfea" />
+    <meta name="description" content="神樱花落，鸣神静候。一座可以自由旋转与观赏的鸣神大社微缩庭园。" />
+    <title>鸣神 · 樱之庭</title>
+    <link rel="icon" type="image/svg+xml" href="/sakura.svg" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="鸣神大社三维微缩景观。左键拖动旋转，右键拖动平移，滚轮或双指缩放，方向键旋转，0 恢复视角。" tabindex="0"></canvas>
+    <section class="time-control" aria-label="昼夜时光">
+      <div class="time-heading"><span class="time-caption">鸣神 · 一日</span><output id="time-value" for="time-slider">15:00</output><span id="time-period">午后</span></div>
+      <div class="time-track"><span class="time-icon" aria-hidden="true">☾</span><input id="time-slider" type="range" min="0" max="1440" step="1" value="900" aria-label="一天中的时间" aria-valuetext="15:00 午后" /><span class="time-icon" aria-hidden="true">☾</span></div>
+      <div class="time-ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
