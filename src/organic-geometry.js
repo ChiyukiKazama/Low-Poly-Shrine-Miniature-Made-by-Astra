@@ -79,14 +79,18 @@ export function sacredFaceTextures() {
 }
 
 // Slender, folded lance-shaped leaves with a cyan tip, not spherical flower blobs.
-export function bladeGeometry(length,width,bend) {
+export function bladeGeometry(length,width,bend,segments=4) {
   const p=[],colors=[],uv=[],indices=[],base=new THREE.Color('#496a67'),tip=new THREE.Color('#b4f3ed');
-  for(let i=0;i<=8;i++) {
-    const t=i/8,w=width*Math.sin(Math.PI*t)*Math.pow(1-t,0.3),c=base.clone().lerp(tip,Math.pow(t,1.6));
+  for(let i=0;i<=segments;i++) {
+    const t=i/segments,w=width*Math.sin(Math.PI*t)*Math.pow(1-t,0.3),c=base.clone().lerp(tip,Math.pow(t,1.6));
     for(let side=-1;side<=1;side++) {
       p.push(side*w,length*t,bend*t*t+(side===0?0.035*Math.sin(t*Math.PI):0));colors.push(c.r,c.g,c.b);uv.push((side+1)/2,t);
     }
-    if(i<8)for(let j=0;j<2;j++){const a=i*3+j;indices.push(a,a+3,a+1,a+1,a+3,a+4);}
+    if(i<segments)for(let j=0;j<2;j++){
+      const a=i*3+j;
+      if(i>0)indices.push(a,a+3,a+1);
+      if(i+1<segments)indices.push(a+1,a+3,a+4);
+    }
   }
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();return g;
 }

@@ -24,11 +24,27 @@ export function gardenHeight(x,z) {
   const hill=0.87*Math.exp(-1.5*(((x-2)/3.5)**2+((z+9.7)/3.9)**2));
   const undulation=0.055*Math.sin(x*1.2+z*0.46)*Math.sin(z*0.8);
   let height=0.065+shore*(1.065+hill+undulation);
-  // Only the building footprints are level; their shoulders blend into the slope.
-  for(const [cx,cz,hx,hz,y] of [[-2.6,-4.45,2.15,1.45,1.13],[-5.02,-0.95,0.74,1.96,1.13],[-4.8,-9,1.08,0.75,1.13]]) {
+  // Level the foundations and the approach to the steps.
+  for(const [cx,cz,hx,hz,y] of [
+    [-2.6,-4.45,2.15,1.45,1.13],[-5.02,-0.95,0.74,1.96,1.13],[-4.8,-9,1.08,0.75,1.13],
+    [-4.16,2.08,0.80,0.65,1.08],[-2.02,2.37,1.05,0.87,1.075],
+    [-0.12,-3.92,0.44,1.44,1.1],
+  ]) {
     const d=Math.hypot(Math.max(0,Math.abs(x-cx)-hx),Math.max(0,Math.abs(z-cz)-hz));
     const weight=1-smooth(0,0.8,d);
     height=height*(1-weight)+y*weight;
   }
+  // Keep the soil just under the stone risers and round it off toward the bank.
+  const apron=1-smooth(0.92,1.77,Math.abs(x+2.07-(z-3.3)*0.16));
+  const bank=0.065+1.01*(1-smooth(3.03,4.91,z));
+  height+=apron*smooth(2.52,3.13,z)*(bank-height);
+  const landing=1-smooth(0.44,1.08,Math.abs(z+6.61));
+  height+=landing*(1-smooth(0.48,1.34,Math.abs(x-0.68)))*(1.235-height);
+  // Work in the rotated stair frame. Across each riser the ground stays
+  // level, irrespective of the angle between the stairs and the shore.
+  const along=(x-0.87)*0.362-(z+7.118)*0.932;
+  const across=(x-0.87)*0.932+(z+7.118)*0.362;
+  const trail=(1-smooth(0.63,1.48,Math.abs(across)))*smooth(-0.6,-0.1,along)*(1-smooth(1.42,2.08,along));
+  height+=trail*(1.235+0.555*smooth(-0.09,1.2,along)-height);
   return height;
 }

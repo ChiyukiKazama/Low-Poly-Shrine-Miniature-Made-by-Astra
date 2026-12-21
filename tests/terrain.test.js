@@ -25,3 +25,15 @@ test('the water hall stands in the low basin while the sacred grove remains elev
   assert.ok(gardenHeight(2,-9.7)>1.8);
   assert.equal(gardenHeight(-2.6,-4.45),1.13);
 });
+
+test('the upper landing and basin have firm banks and the rear steps sit level',()=>{
+  for(const dx of [-0.7,0,0.7]){
+    assert.ok(Math.abs(gardenHeight(-2.07+dx,3.2)-1.075)<0.04);
+    for(const dz of [-0.48,0.48])assert.ok(Math.abs(gardenHeight(-4.16+dx,2.26+dz)-1.08)<0.035);
+  }
+  for(let i=0;i<6;i++){
+    const x=0.87+0.106*i,z=-7.118-0.246*i;
+    const left=gardenHeight(x-0.51,z-0.198),right=gardenHeight(x+0.51,z+0.198);
+    assert.ok(Math.abs(left-right)<0.01);
+  }
+});

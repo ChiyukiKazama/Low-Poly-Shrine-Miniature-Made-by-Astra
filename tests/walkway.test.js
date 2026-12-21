@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { gardenHeight } from '../src/garden-layout.js';
 import { walkwayRoute,walkwaySections,walkwayWidth,walkwayTop,hallPoint } from '../src/walkway-layout.js';
 
-test('the sole walkway connects solid land to the water hall at deck height',()=>{
+test('the upper walkway connects solid land to the water hall at deck height',()=>{
   const first=walkwayRoute[0],last=walkwayRoute.at(-1);
   assert.ok(Math.abs(gardenHeight(...first)-walkwayTop)<0.06,'shore end must not hang above the bank');
   assert.deepEqual(last,hallPoint(0,-1.625));
